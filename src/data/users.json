@@ -1,10 +1,6 @@
 {
-  "i.kaznov": {
+  "i.kaznov123": {
     "email": "igormalverdo@gmail.com",
-    "password": "scrypt:32768:8:1$Jo8478n0pa4LxXE1$53ff444c5c4c26a18ad0ce04d7dc0e57e6607aa242d3dcdb816c3248ed9c6129a5281b99df452cc009f089d9d67c49a01bf6aece3db23b0c8b18b94272a41c60"
-  },
-  "i.kaznov2": {
-    "email": "igormalverdo@gm2ail.com",
-    "password": "scrypt:32768:8:1$XlbHtZRXXHfLhQWO$ebd5268f3891015a3e73e9041060ba1f8bc9eb9db406bc0623be95a2b9379f22b68108ff099b6968778dad377577647ed45ae4cf7af5a8f5182d4ddfc1feff28"
+    "password": "scrypt:32768:8:1$jRTInQF3lbLrc3aL$e348ade17c29dca994d3c8fbb3c7e38495887cf87da0981c18309372bfb1b33cd077fe47472cf5ca6688e791b984acfdc5476a077cc2e758df32d1bb773ecff3"
   }
 }

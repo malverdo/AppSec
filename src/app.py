@@ -4,7 +4,6 @@ import json
 import os
 import debugpy
 
-
 # debugpy.listen(("0.0.0.0", 5678))
 # print("Жду подключения отладчика...")
 # debugpy.wait_for_client()

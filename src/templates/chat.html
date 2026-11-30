@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Чат</title>
+</head>
+<body>
+
+{% extends "base.html" %}
+
+{% block title %}Логин{% endblock %}
+
+{% block content %}
+  <h2>Чат, {{ username }}</h2>
+
+  <div id="chat-box">
+    {% for m in messages %}
+      <p><b>{{ m.user }}:</b> {{ m.text }}</p>
+    {% else %}
+      <p>Сообщений пока нет.</p>
+    {% endfor %}
+  </div>
+
+  <form id="message-form" action="/send" method="post">
+    <input type="text" id="message" name="message" placeholder="Введите сообщение" required>
+    <button type="submit">Отправить</button>
+  </form>
+{% endblock %}
+
+
+</body>
+</html>

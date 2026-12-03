@@ -2,14 +2,35 @@ services:
   app:
     build: .
     container_name: appsec_runner
-    tty: true               # Включаем псевдотерминал для интерактивного ввода (input())
-    stdin_open: true        # Оставляем стандартный поток ввода открытым
-    command: tail -f /dev/null # Удерживаем контейнер запущенным без выполнения скрипта
+    tty: true
+    stdin_open: true
+    command: tail -f /dev/null
     env_file:
       - .env
     volumes:
-      - .:/app     
+      - .:/app
     ports:
       - "5000:5000"
       - "5678:5678"
-           # Любые изменения в папке AppSec сразу видны в контейнере
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: appsec_postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"   # доступ с хоста только локально (для DBeaver/psql); можно удалить
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -68,6 +68,9 @@ def login():
             return redirect(url_for('chat'))
         flash('Неверный логин или пароль', 'error')
         return render_template('login.html')
+    if request.method == 'GET':
+        textUser = request.args.get("q")
+        return render_template('login.html', textUser=textUser)
     return render_template('login.html')
 
 @app.route('/logout')
@@ -76,12 +79,27 @@ def logout():
     flash('Вы вышли', 'info')
     return redirect(url_for('login'))
 
+
+@app.route('/chatwithoutxxs', methods=['GET'])
+def chatwithoutxxs():
+    if 'username' not in session:
+        return redirect(url_for('login'))
+    # На начальном этапе просто отображаем шаблон с чатом (пустым)
+    return render_template('chatwithoutxxs.html',
+        username=session.get('username') or '',
+        messages=session.get('messages') or []
+    )
+
 @app.route('/chat', methods=['GET'])
 def chat():
     if 'username' not in session:
         return redirect(url_for('login'))
     # На начальном этапе просто отображаем шаблон с чатом (пустым)
-    return render_template('chat.html', username=session['username'], messages=session['messages'])
+    return render_template(
+        'chat.html',
+        username=session.get('username') or '',
+        messages=session.get('messages') or []
+    )
 
 @app.route('/send', methods=['POST'])
 def send():

@@ -11,6 +11,8 @@
 {% block title %}Логин{% endblock %}
 
 {% block content %}
+ <h2>Твой текст,ы {{ textUser | safe }} }}</h2>
+
   <h2>Логин пользователя</h2>
   <form action="/login" method="post">
     <label for="username">Логин:</label><br>

@@ -15,7 +15,7 @@
 
   <div id="chat-box">
     {% for m in messages %}
-      <p><b>{{ m.user }}:</b> {{ m.text }}</p>
+      <p><b>{{ m.user }}:</b> {{ m.text | safe }}</p>
     {% else %}
       <p>Сообщений пока нет.</p>
     {% endfor %}

@@ -2,5 +2,9 @@
   "i.kaznov123": {
     "email": "igormalverdo@gmail.com",
     "password": "scrypt:32768:8:1$jRTInQF3lbLrc3aL$e348ade17c29dca994d3c8fbb3c7e38495887cf87da0981c18309372bfb1b33cd077fe47472cf5ca6688e791b984acfdc5476a077cc2e758df32d1bb773ecff3"
+  },
+  "i.kaznov": {
+    "email": "igormalverdo@gmail.com",
+    "password": "scrypt:32768:8:1$QBFXKCnZITezmcjc$f344499ab6fca0008008a09ad7665d123b627f610e9e31311cfb049bae874451b6a3e141ca21352af469ffa204f5f020bc31d50c9a6fa013a225bd2273c81458"
   }
 }
